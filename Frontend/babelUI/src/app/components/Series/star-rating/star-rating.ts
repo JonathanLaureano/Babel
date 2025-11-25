@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 export class StarRatingComponent {
   @Input() rating: number = 0;
   @Input() showValue: boolean = true;
-  stars: string[] = [];
+  stars: number[] = [];
 
   ngOnChanges(): void {
     this.updateStars();
@@ -23,33 +23,14 @@ export class StarRatingComponent {
 
   private updateStars(): void {
     this.stars = [];
-    const fullStars = Math.floor(this.rating);
-    const hasHalfStar = this.rating % 1 >= 0.5;
-    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
-
-    for (let i = 0; i < fullStars; i++) {
-      this.stars.push('full');
-    }
-
-    if (hasHalfStar) {
-      this.stars.push('half');
-    }
-
-    for (let i = 0; i < emptyStars; i++) {
-      this.stars.push('empty');
-    }
-  }
-
-  getStarIcon(type: string): string {
-    switch (type) {
-      case 'full':
-        return '★';
-      case 'half':
-        return '★'; // Using full star with different styling
-      case 'empty':
-        return '☆';
-      default:
-        return '';
+    for (let i = 0; i < 5; i++) {
+      if (this.rating >= i + 1) {
+        this.stars.push(100);
+      } else if (this.rating > i) {
+        this.stars.push((this.rating - i) * 100);
+      } else {
+        this.stars.push(0);
+      }
     }
   }
 }

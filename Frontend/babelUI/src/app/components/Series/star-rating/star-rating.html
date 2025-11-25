@@ -1,6 +1,7 @@
 <div class="star-rating">
-  <span *ngFor="let star of stars" class="star" [ngClass]="star">
-    {{ getStarIcon(star) }}
+  <span *ngFor="let fill of stars" class="star" 
+        [style.background-image]="'linear-gradient(90deg, #ffc107 ' + fill + '%, #e0e0e0 ' + fill + '%)'">
+    ★
   </span>
   <span class="rating-value" *ngIf="showValue && rating !== null">{{ rating.toFixed(1) }}</span>
 </div>

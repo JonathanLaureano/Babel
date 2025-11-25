@@ -1,0 +1,88 @@
+<div class="settings-backdrop" (click)="onBackdropClick($event)">
+  <div class="settings-popup">
+    <div class="settings-header">
+      <h2>Reading Settings</h2>
+      <button class="close-button" (click)="closePopup()" aria-label="Close settings">×</button>
+    </div>
+
+    <div class="settings-content">
+      <!-- Theme Toggle -->
+      <div class="setting-group">
+        <label class="setting-label">
+          <span class="label-text">Dark Mode</span>
+          <button 
+            class="theme-toggle"
+            [class.dark]="settings.theme === 'dark'"
+            (click)="toggleTheme()"
+            aria-label="Toggle dark mode"
+          >
+            <span class="toggle-slider"></span>
+          </button>
+        </label>
+      </div>
+
+      <!-- Font Family -->
+      <div class="setting-group">
+        <label class="setting-label">
+          <span class="label-text">Font Family</span>
+          <select 
+            [(ngModel)]="settings.fontFamily" 
+            (change)="onFontChange()"
+            class="font-select"
+          >
+            <option *ngFor="let font of fontOptions" [value]="font.value">
+              {{ font.label }}
+            </option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Font Size -->
+      <div class="setting-group">
+        <label class="setting-label">
+          <span class="label-text">Text Size</span>
+        </label>
+        <div class="font-size-buttons">
+          <button 
+            class="size-button"
+            [class.active]="settings.fontSize === 'small'"
+            (click)="onFontSizeChange('small')"
+          >
+            Small
+          </button>
+          <button 
+            class="size-button"
+            [class.active]="settings.fontSize === 'medium'"
+            (click)="onFontSizeChange('medium')"
+          >
+            Medium
+          </button>
+          <button 
+            class="size-button"
+            [class.active]="settings.fontSize === 'large'"
+            (click)="onFontSizeChange('large')"
+          >
+            Large
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Text -->
+      <div class="setting-group">
+        <label class="setting-label">
+          <span class="label-text">Preview</span>
+        </label>
+        <div class="preview-text">
+          The quick brown fox jumps over the lazy dog. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <div class="setting-group">
+        <button class="reset-button" (click)="resetSettings()">
+          Reset to Default
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

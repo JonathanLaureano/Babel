@@ -8,10 +8,11 @@ import { Series } from '../../../models/series';
 import { CommentsComponent } from '../../Users/comments/comments';
 import { AuthService } from '../../../services/auth.service';
 import { UserDataService } from '../../../services/user-data.service';
+import { SettingsPopupComponent } from '../../Shared/settings-popup/settings-popup';
 
 @Component({
   selector: 'app-chapter-page',
-  imports: [CommonModule, RouterModule, CommentsComponent],
+  imports: [CommonModule, RouterModule, CommentsComponent, SettingsPopupComponent],
   templateUrl: './chapter-page.html',
   styleUrl: './chapter-page.css',
   standalone: true,
@@ -22,6 +23,7 @@ export class ChapterPage implements OnInit, AfterViewChecked {
   nextChapter: ChapterListItem | null = null;
   loading = true;
   error: string | null = null;
+  showSettings = false;
   private pendingCommentId: string | null = null;
   private hasScrolledToComment = false;
   private scrollAttempts = 0;
@@ -173,5 +175,13 @@ export class ChapterPage implements OnInit, AfterViewChecked {
         }, 2000);
       });
     }
+  }
+
+  openSettings(): void {
+    this.showSettings = true;
+  }
+
+  closeSettings(): void {
+    this.showSettings = false;
   }
 }

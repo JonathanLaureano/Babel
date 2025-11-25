@@ -7,18 +7,11 @@
 .star {
   font-size: 1.5rem;
   line-height: 1;
-}
-
-.star.full {
-  color: #ffc107;
-}
-
-.star.half {
-  color: #ffc107;
-}
-
-.star.empty {
-  color: #e0e0e0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  display: inline-block; /* Required for background-clip to work on some browsers/contexts */
 }
 
 .rating-value {
