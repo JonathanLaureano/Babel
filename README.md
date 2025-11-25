@@ -4,17 +4,11 @@
 
 ## 📸 Gallery
 
-````carousel
 ![Home Page](Docs/images/home_page_1764040507852.png)
-<!-- slide -->
 ![Login Page](Docs/images/login_page_1764040514044.png)
-<!-- slide -->
 ![Admin Dashboard](Docs/images/admin_dashboard_1764040538124.png)
-<!-- slide -->
 ![Library View](Docs/images/library_view_1764040600272.png)
-<!-- slide -->
 ![Reader View](Docs/images/reader_view_1764040663558.png)
-````
 
 ## 🚀 Quick Start
 
