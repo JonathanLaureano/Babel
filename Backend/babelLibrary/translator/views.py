@@ -39,6 +39,7 @@ class TranslationJobViewSet(viewsets.ModelViewSet):
     queryset = TranslationJob.objects.all()
     permission_classes = [IsAuthenticated, IsAdminUser]
     lookup_field = 'job_id'
+    pagination_class = None
     
     def get_serializer_class(self):
         """Return appropriate serializer based on action."""

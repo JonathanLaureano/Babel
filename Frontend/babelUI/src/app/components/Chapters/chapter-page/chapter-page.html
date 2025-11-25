@@ -5,6 +5,10 @@
 <div *ngIf="!loading && !error && !chapter" class="error-message">Chapter not found.</div>
 
 <div *ngIf="!loading && !error && chapter" class="chapter-page-container">
+  <button class="settings-button" (click)="openSettings()" aria-label="Open reading settings">
+    ⚙️
+  </button>
+
   <div class="chapter-header">
     <h1>{{ chapter.title }}</h1>
     <div class="chapter-info-bar">
@@ -65,3 +69,9 @@
     </app-comments>
   </div>
 </div>
+
+<!-- Settings Popup -->
+<app-settings-popup 
+  *ngIf="showSettings" 
+  (close)="closeSettings()">
+</app-settings-popup>
