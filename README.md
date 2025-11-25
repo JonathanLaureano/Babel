@@ -2,14 +2,6 @@
 
 **Babel** is a comprehensive platform for automated novel translation and reading. It combines a powerful AI-driven translation engine with a clean, distraction-free reader experience.
 
-## 📸 Gallery
-
-![Home Page](Docs/images/home_page_1764040507852.png)
-![Login Page](Docs/images/login_page_1764040514044.png)
-![Admin Dashboard](Docs/images/admin_dashboard_1764040538124.png)
-![Library View](Docs/images/library_view_1764040600272.png)
-![Reader View](Docs/images/reader_view_1764040663558.png)
-
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -57,3 +49,9 @@ We have consolidated our documentation into 4 key guides:
 - **Library Management**: Organize and track your novel collection.
 - **Distraction-Free Reader**: Optimized for long reading sessions.
 - **User Profiles**: Bookmarks, reading history, and settings.
+
+## 📸 Gallery
+![Admin Dashboard](Docs/images/admin_dashboard_1764040538124.png)
+![Library View](Docs/images/library_view_1764040600272.png)
+![Reader View](Docs/images/reader_view_1764040663558.png)
+![Login Page](Docs/images/login_page_1764040514044.png)
