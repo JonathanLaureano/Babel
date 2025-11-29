@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'library',
     'comments',
     'translator',
+    'store',
 ]
 
 MIDDLEWARE = [
@@ -214,7 +215,7 @@ AUTHENTICATION_BACKENDS = [
 
 # Gemini API Configuration
 GEMINI_API_KEY = config('GEMINI_API_KEY', default='')
-GEMINI_MODEL = 'gemini-2.0-flash-exp'  # Default model
+GEMINI_MODEL = 'gemini-3.0-flash'  # Default model
 
 # FlareSolverr Configuration
 # URL for FlareSolverr service used to bypass Cloudflare protection

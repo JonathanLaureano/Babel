@@ -3,6 +3,7 @@ Serializers for the translator app.
 """
 from rest_framework import serializers
 from .models import TranslationJob, TranslatedChapterCache
+from store.models import UserAdvanceAccess
 
 
 class TranslatedChapterCacheSerializer(serializers.ModelSerializer):
@@ -137,6 +138,18 @@ class CreateTranslationJobSerializer(serializers.ModelSerializer):
         """Validate the job creation request."""
         translate_all = data.get('translate_all', False)
         chapters_requested = data.get('chapters_requested')
+
+        # Enforce user's advance tier cap
+        request = self.context.get('request')
+        max_ahead = 0
+        if request and request.user and request.user.is_authenticated:
+            try:
+                user_access = UserAdvanceAccess.objects.get(user=request.user)
+                # Map tier to numeric cap
+                tier_caps = {'5': 5, '15': 15, '50': 50}
+                max_ahead = tier_caps.get(user_access.tier, 0)
+            except UserAdvanceAccess.DoesNotExist:
+                max_ahead = 0
         
         # If translate_all is True, chapters_requested will be set later
         if not translate_all:
@@ -148,10 +161,13 @@ class CreateTranslationJobSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError("Must request at least 1 chapter")
             if chapters_requested > 100:
                 raise serializers.ValidationError("Cannot request more than 100 chapters at once")
+            if max_ahead and chapters_requested > max_ahead:
+                raise serializers.ValidationError(f"Your current access allows requesting up to {max_ahead} chapters ahead")
         else:
             # For translate_all, set a placeholder value that will be updated in the service
             # Use 10000 as a marker for "translate all"
-            data['chapters_requested'] = 10000
+            # If user has an access tier, cap translate_all to their max ahead
+            data['chapters_requested'] = max_ahead if max_ahead > 0 else 10000
         
         return data
     
