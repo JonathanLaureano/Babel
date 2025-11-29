@@ -22,6 +22,21 @@ export interface UserAccess {
   is_cancelled?: boolean;
 }
 
+export interface PurchaseResponse {
+  detail: string;
+  tier: string;
+  created: boolean;
+  expires_at: string;
+  action?: 'granted' | 'upgraded' | 'downgraded' | 'unchanged';
+}
+
+export interface CancelResponse {
+  detail: string;
+  tier: string;
+  expires_at: string;
+  cancelled_at: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -38,11 +53,11 @@ export class StoreService {
     return this.http.get<UserAccess>(`${this.apiUrl}/me/access`);
   }
 
-  simulatePurchase(tier: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/simulate-purchase`, { tier });
+  simulatePurchase(tier: string): Observable<PurchaseResponse> {
+    return this.http.post<PurchaseResponse>(`${this.apiUrl}/simulate-purchase`, { tier });
   }
 
-  cancelSubscription(): Observable<any> {
-    return this.http.post(`${this.apiUrl}/me/cancel`, {});
+  cancelSubscription(): Observable<CancelResponse> {
+    return this.http.post<CancelResponse>(`${this.apiUrl}/me/cancel`, {});
   }
 }

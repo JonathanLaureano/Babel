@@ -29,17 +29,26 @@ Updated the tier system to enforce that users can only have **one active tier at
 - Returns "upgraded" or "granted" based on whether tier existed
 
 #### `my_access` (GET)
-- Changed from returning `{"tiers": [list]}` to single tier object
+- Returns user's current tier plus all accessible lower tiers (for UI display)
 - Returns:
   ```json
   {
-    "tier": "5",
-    "tier_display": "5 chapters ahead",
+    "tier": "15",
+    "tiers": ["5", "15"],
+    "tier_display": "15 chapters ahead",
     "granted_at": "2025-11-26T...",
-    "updated_at": "2025-11-26T..."
+    "updated_at": "2025-11-26T...",
+    "expires_at": "2025-12-26T...",
+    "cancelled_at": null,
+    "is_cancelled": false
   }
   ```
-- Returns `{"tier": null, "tier_display": null}` if user has no tier
+- The `tiers` array includes all tiers the user has access to (current tier and all lower tiers)
+- For tier 50: `tiers: ["5", "15", "50"]`
+- For tier 15: `tiers: ["5", "15"]`
+- For tier 5: `tiers: ["5"]`
+- Returns `{"tier": null, "tiers": [], "tier_display": null}` if user has no tier
+- If subscription expired: returns `{"tier": null, "tiers": [], "expired": true, "expired_at": "..."}`
 
 #### `simulate_purchase` (POST)
 - Enhanced to detect upgrade/downgrade/unchanged scenarios
@@ -125,9 +134,12 @@ access, created = UserAdvanceAccess.objects.update_or_create(
 
 ## Breaking Changes
 
-⚠️ **Frontend Changes Required**:
-- The `my_access` endpoint now returns a single tier object instead of an array
-- Update any code expecting `{"tiers": [...]}` to handle `{"tier": "5", "tier_display": "...", ...}`
+⚠️ **Frontend Interface**:
+- The `my_access` endpoint returns both:
+  - `tier`: The user's single purchased tier (e.g., `"15"`)
+  - `tiers`: Array of all accessible tiers including lower tiers (e.g., `["5", "15"]`)
+- The `tiers` array is for UI convenience (e.g., showing badges for all accessible tiers)
+- Subscription management fields: `expires_at`, `cancelled_at`, `is_cancelled`
 
 ## Testing
 
