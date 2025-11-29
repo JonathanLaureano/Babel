@@ -8,6 +8,8 @@ export interface Chapter {
   word_count?: number;
   publication_date?: string;
   view_count: number;
+  is_advanced: boolean;
+  has_access: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -21,6 +23,8 @@ export interface ChapterListItem {
   word_count?: number;
   publication_date?: string;
   view_count: number;
+  is_advanced: boolean;
+  has_access: boolean;
   created_at: string;
   updated_at: string;
 }

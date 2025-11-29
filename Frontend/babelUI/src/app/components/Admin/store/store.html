@@ -1,0 +1,93 @@
+<div class="store-container">
+  <div class="hero-section">
+    <h1>Store</h1>
+    <p class="subtitle">Support us and get early access to advanced chapters</p>
+  </div>
+
+  <div *ngIf="!isLoggedIn" class="login-prompt">
+    <div class="prompt-card">
+      <h2>Login Required</h2>
+      <p>Please log in to access the store and purchase advanced chapter access.</p>
+      <button (click)="goToLogin()" class="login-button">Go to Login</button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoggedIn">
+    <div *ngIf="loading" class="loading">
+      <p>Loading store...</p>
+    </div>
+
+    <div *ngIf="error" class="error">
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!loading && !error" class="store-content">
+      <div class="info-section">
+        <h2>How It Works</h2>
+        <p><strong>The first 100 chapters of any series are always free!</strong></p>
+        <p>For series with more than 150 chapters, the latest 50 require a subscription tier to access.</p>
+        <p>When you purchase a tier, you get access to additional chapters beyond the free ones. As new chapters are released, your access automatically extends!</p>
+        <p class="note"><strong>Example:</strong> For a 166-chapter series, chapters 1-116 are free. With a 5-chapter tier, you can access up to chapter 121.</p>
+        <p class="note"><strong>Note:</strong> PayPal integration coming soon! Current purchases are for testing only.</p>
+      </div>
+
+      <div class="products-grid">
+        <div *ngFor="let product of products" class="product-card">
+          <div class="product-header">
+            <h3>{{ product.tier }} Chapters</h3>
+            <p class="tier-description">{{ tierInfo[product.tier]?.description }}</p>
+          </div>
+          
+          <div class="product-body">
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">{{ formatPrice(product.price_cents) }}</span>
+            </div>
+            
+            <div *ngIf="product.description" class="description">
+              {{ product.description }}
+            </div>
+
+            <div *ngIf="hasTier(product.tier)" class="owned-badge">
+              ✓ You own this tier
+            </div>
+
+            <button 
+              *ngIf="!hasTier(product.tier)"
+              (click)="simulatePurchase(product.tier)"
+              [disabled]="purchaseLoading[product.tier]"
+              class="purchase-button">
+              {{ purchaseLoading[product.tier] ? 'Processing...' : 'Purchase (Test)' }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="hasAnyTiers()" class="current-access">
+        <h3>Your Current Access</h3>
+        <p>You have access to the following tiers:</p>
+        <div class="tier-badges">
+          <span *ngFor="let tier of userAccess.tiers" class="tier-badge">
+            {{ tier }} Chapters
+          </span>
+        </div>    
+        <div *ngIf="userAccess.expires_at" class="subscription-info">
+          <p *ngIf="userAccess.is_cancelled" class="cancelled-notice">
+            ⚠️ Your subscription has been cancelled. Access expires on <strong>{{ formatDate(userAccess.expires_at) }}</strong>
+          </p>
+          <p *ngIf="!userAccess.is_cancelled" class="renewal-notice">
+            Your subscription renews on <strong>{{ formatDate(userAccess.expires_at) }}</strong>
+          </p>
+        </div>
+        
+        <button 
+          *ngIf="!userAccess.is_cancelled"
+          (click)="cancelSubscription()"
+          [disabled]="cancelLoading"
+          class="cancel-button">
+          {{ cancelLoading ? 'Cancelling...' : 'Cancel Subscription' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

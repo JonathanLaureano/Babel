@@ -1,11 +1,19 @@
 <div class="search-container">
-  <input
-    type="text"
-    class="search-box"
-    placeholder="Search series..."
-    [(ngModel)]="query"
-    (input)="onInputChange()"
-  />
+  <button class="search-icon-button" (click)="toggleSearch()" aria-label="Toggle search">
+    🔍
+  </button>
+  <div class="search-input-wrapper" [class.open]="isOpen">
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search series..."
+      [(ngModel)]="query"
+      (input)="onInputChange()"
+    />
+    <button class="search-close-button" (click)="closeSearch()" aria-label="Close search">
+      ✕
+    </button>
+  </div>
   <div *ngIf="query" class="search-results" role="listbox" aria-live="polite" aria-label="Search results">
     <div *ngIf="loading" class="search-loading">Searching...</div>
     

@@ -18,6 +18,7 @@ import { TranslatorList } from './components/Admin/translator/translator-list';
 import { CreateJob } from './components/Admin/create-job/create-job';
 import { JobDetail } from './components/Admin/job-detail/job-detail';
 import { JobPreview } from './components/Admin/job-preview/job-preview';
+import { Store } from './components/Admin/store/store';
 
 export const routes: Routes = [
   { path: '', component: Homepage },
@@ -26,6 +27,7 @@ export const routes: Routes = [
   { path: 'series/:id/chapter/:chapterId', component: ChapterPage },
   { path: 'genres', component: Genres },
   { path: 'discord', component: Discord },
+  { path: 'store', component: Store },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'profile', component: Profile },
