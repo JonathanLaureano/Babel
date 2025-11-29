@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -17,6 +17,7 @@ export class SearchComponent implements OnDestroy {
   query = '';
   results: Series[] = [];
   loading = false;
+  isOpen = false;
   private destroy$ = new Subject<void>();
   private searchSubject = new Subject<string>();
 
@@ -57,6 +58,31 @@ export class SearchComponent implements OnDestroy {
     this.router.navigate(['/series', slug]);
     this.query = '';
     this.results = [];
+    this.isOpen = false;
+  }
+
+  toggleSearch(): void {
+    this.isOpen = !this.isOpen;
+    if (!this.isOpen) {
+      this.query = '';
+      this.results = [];
+    }
+  }
+
+  closeSearch(): void {
+    this.isOpen = false;
+    this.query = '';
+    this.results = [];
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    const searchContainer = target.closest('.search-container');
+    
+    if (!searchContainer && this.isOpen) {
+      this.closeSearch();
+    }
   }
 
   ngOnDestroy(): void {

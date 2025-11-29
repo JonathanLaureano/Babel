@@ -22,30 +22,71 @@ class SeriesGenreSerializer(serializers.ModelSerializer):
 class ChapterSerializer(serializers.ModelSerializer):
     series_title = serializers.CharField(source='series.title', read_only=True)
     view_count = serializers.IntegerField(source='view_count_annotation', read_only=True)
+    is_advanced = serializers.SerializerMethodField()
+    has_access = serializers.SerializerMethodField()
 
     class Meta:
         model = Chapter
         fields = [
             'chapter_id', 'series', 'series_title', 'chapter_number', 
             'title', 'content', 'word_count', 'publication_date',
-            'view_count', 'created_at', 'updated_at'
+            'view_count', 'is_advanced', 'has_access', 'created_at', 'updated_at'
         ]
         read_only_fields = ['chapter_id', 'view_count', 'created_at', 'updated_at']
+    
+    def get_is_advanced(self, obj):
+        """Check if this chapter is advanced (requires subscription)."""
+        from .views import is_chapter_advanced
+        return is_chapter_advanced(obj.series, obj.chapter_number)
+    
+    def get_has_access(self, obj):
+        """Check if the requesting user has access to this chapter."""
+        from .views import can_user_access_chapter
+        request = self.context.get('request')
+        user = request.user if request else None
+        return can_user_access_chapter(user, obj.series, obj.chapter_number)
+    
+    def to_representation(self, instance):
+        """Override to truncate content if user doesn't have access."""
+        ret = super().to_representation(instance)
+        
+        # If user doesn't have access and chapter is advanced, truncate content
+        if ret.get('is_advanced') and not ret.get('has_access'):
+            content = ret.get('content', '')
+            words = content.split()
+            if len(words) > 200:
+                ret['content'] = ' '.join(words[:200]) + '...'
+        
+        return ret
 
 
 class ChapterListSerializer(serializers.ModelSerializer):
     """Serializer for listing chapters without full content"""
     series_title = serializers.CharField(source='series.title', read_only=True)
     view_count = serializers.IntegerField(source='view_count_annotation', read_only=True)
+    is_advanced = serializers.SerializerMethodField()
+    has_access = serializers.SerializerMethodField()
 
     class Meta:
         model = Chapter
         fields = [
             'chapter_id', 'series', 'series_title', 'chapter_number', 
             'title', 'word_count', 'publication_date', 'view_count',
-            'created_at', 'updated_at'
+            'is_advanced', 'has_access', 'created_at', 'updated_at'
         ]
         read_only_fields = ['chapter_id', 'view_count', 'created_at', 'updated_at']
+    
+    def get_is_advanced(self, obj):
+        """Check if this chapter is advanced (requires subscription)."""
+        from .views import is_chapter_advanced
+        return is_chapter_advanced(obj.series, obj.chapter_number)
+    
+    def get_has_access(self, obj):
+        """Check if the requesting user has access to this chapter."""
+        from .views import can_user_access_chapter
+        request = self.context.get('request')
+        user = request.user if request else None
+        return can_user_access_chapter(user, obj.series, obj.chapter_number)
 
 
 class SeriesSerializer(serializers.ModelSerializer):

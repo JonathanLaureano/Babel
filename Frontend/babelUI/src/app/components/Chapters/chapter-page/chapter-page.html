@@ -39,6 +39,14 @@
 
   <div class="chapter-content">
     <p>{{ chapter.content }}</p>
+    
+    <div *ngIf="chapter.is_advanced && !chapter.has_access" class="restricted-content-notice">
+      <div class="notice-icon">🔒</div>
+      <h3>This is a preview of an advanced chapter</h3>
+      <p>You're viewing the first 200 words of this chapter.</p>
+      <p>To read the full chapter, please purchase advanced chapter access from our <a routerLink="/store">Store</a>.</p>
+      <a routerLink="/store" class="store-button">Visit Store</a>
+    </div>
   </div>
 
   <div class="chapter-navigation">

@@ -14,4 +14,5 @@ urlpatterns = [
     path('api/library/', include('library.urls')),
     path('api/', include('comments.urls')),
     path('api/translator/', include('translator.urls')),
+    path('api/store/', include('store.urls')),
 ]

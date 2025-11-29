@@ -145,11 +145,6 @@
     font-size: 0.85rem;
   }
 
-  /* Hide search bar on mobile */
-  app-search {
-    display: none;
-  }
-
   .right-section {
     gap: 0.75rem;
   }
@@ -157,7 +152,16 @@
 
 @media (max-width: 480px) {
   .navbar {
-    display: none;
+    margin-left: 0.5rem;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    padding: 0.5rem 0;
   }
 
   .logo-area {

@@ -42,10 +42,14 @@ export class Homepage implements OnInit {
         // Fetch recent chapters for each series
         const seriesWithChapters$ = data.map(s => 
           this.libraryService.getSeriesChapters(s.series_id).pipe(
-            map(chapters => ({
-              ...s,
-              recent_chapters: chapters.slice(-3).reverse() // Get last 3 chapters, most recent first
-            })),
+            map(chapters => {
+              // Filter to chapters the user has access to, then get the last 3
+              const accessibleChapters = chapters.filter(ch => !ch.is_advanced || ch.has_access);
+              return {
+                ...s,
+                recent_chapters: accessibleChapters.slice(-3).reverse() // Get last 3 accessible chapters, most recent first
+              };
+            }),
             catchError(() => of({ ...s, recent_chapters: [] }))
           )
         );

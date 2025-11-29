@@ -299,6 +299,36 @@
   color: #666;
 }
 
+.chapter-item.advanced-chapter {
+  border-left: 3px solid #667eea;
+}
+
+.chapter-item.locked-chapter {
+  opacity: 0.7;
+  border-left: 3px solid #e53e3e;
+}
+
+.chapter-item.locked-chapter:hover {
+  background: #fff5f5;
+}
+
+.lock-icon {
+  margin-left: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.advanced-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
 .comments-section {
   margin-top: 3rem;
   background: white;

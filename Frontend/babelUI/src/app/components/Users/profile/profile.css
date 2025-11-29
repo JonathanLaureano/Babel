@@ -90,3 +90,31 @@
   }
 }
 
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 1rem;
+  }
+
+  .profile-card {
+    padding: 1rem;
+  }
+
+  .profile-card h1 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+    text-align: center;
+    min-width: 0;
+  }
+}
+

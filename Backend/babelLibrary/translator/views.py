@@ -63,7 +63,7 @@ class TranslationJobViewSet(viewsets.ModelViewSet):
             "chapters_requested": 5
         }
         """
-        serializer = self.get_serializer(data=request.data)
+        serializer = self.get_serializer(data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
         
         # Create the job

@@ -106,10 +106,16 @@
           *ngFor="let chapter of chapters" 
           [routerLink]="['/series', series.series_id, 'chapter', chapter.chapter_id]"
           class="chapter-item"
+          [class.advanced-chapter]="chapter.is_advanced"
+          [class.locked-chapter]="chapter.is_advanced && !chapter.has_access"
         >
           <div class="chapter-number">Ch. {{ chapter.chapter_number }}</div>
           <div class="chapter-info">
-            <h3 class="chapter-title">{{ chapter.title }}</h3>
+            <h3 class="chapter-title">
+              {{ chapter.title }}
+              <span *ngIf="chapter.is_advanced && !chapter.has_access" class="lock-icon">🔒</span>
+              <span *ngIf="chapter.is_advanced" class="advanced-badge">Advanced</span>
+            </h3>
             <div class="chapter-meta">
               <span *ngIf="chapter.word_count">{{ chapter.word_count }} words</span>
               <span *ngIf="chapter.publication_date">

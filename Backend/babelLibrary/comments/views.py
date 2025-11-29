@@ -3,6 +3,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from django_filters.rest_framework import DjangoFilterBackend
 from django.contrib.contenttypes.models import ContentType
+from django.db.models import Count
 from .models import Comment, CommentLike
 from .serializers import (
     CommentSerializer, CommentCreateUpdateSerializer, 
@@ -19,7 +20,7 @@ class CommentViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
     filter_backends = [DjangoFilterBackend, filters.OrderingFilter]
     filterset_fields = ['user', 'parent_comment']
-    ordering_fields = ['created_at', 'updated_at', 'like_count']
+    ordering_fields = ['created_at', 'updated_at', 'likes_count']
     ordering = ['-created_at']
     
     def get_queryset(self):
@@ -109,11 +110,11 @@ class CommentViewSet(viewsets.ModelViewSet):
             content_type=content_type,
             object_id=object_id,
             parent_comment=None  # Only get top-level comments
-        )
+        ).annotate(likes_count=Count('likes'))
 
         # Apply ordering if specified in query params
         ordering = request.query_params.get('ordering')
-        allowed_ordering_fields = getattr(self, 'ordering_fields', ['created_at', 'like_count'])
+        allowed_ordering_fields = getattr(self, 'ordering_fields', ['created_at', 'likes_count'])
         if ordering:
             # Support comma-separated ordering fields, as in DRF
             ordering_fields = [field.strip() for field in ordering.split(',')]
@@ -125,6 +126,12 @@ class CommentViewSet(viewsets.ModelViewSet):
                     valid_fields.append(field)
             if valid_fields:
                 comments = comments.order_by(*valid_fields)
+            else:
+                # Apply default ordering if no valid fields
+                comments = comments.order_by('-created_at')
+        else:
+            # Apply default ordering if no ordering specified
+            comments = comments.order_by('-created_at')
 
         # Apply pagination
         page = self.paginate_queryset(comments)

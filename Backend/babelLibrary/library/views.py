@@ -8,6 +8,69 @@ from .serializers import (
     GenreSerializer, SeriesSerializer, SeriesDetailSerializer,
     SeriesGenreSerializer, ChapterSerializer, ChapterListSerializer, SeriesRatingSerializer
 )
+from store.models import UserAdvanceAccess
+
+
+def get_user_max_advance_chapters(user):
+    """Get the maximum number of advance chapters a user has access to."""
+    if not user or not user.is_authenticated:
+        return 0
+    
+    try:
+        user_access = UserAdvanceAccess.objects.get(user=user)
+        return int(user_access.tier)
+    except UserAdvanceAccess.DoesNotExist:
+        return 0
+
+
+def is_chapter_advanced(series, chapter_number):
+    """Check if a chapter is considered advanced (requires subscription)."""
+    total_chapters = series.chapters.count()
+    
+    # First 100 chapters are always free
+    if chapter_number <= 100:
+        return False
+    
+    # If series has 100 or fewer chapters, all are free
+    if total_chapters <= 100:
+        return False
+    
+    # Any chapter beyond 100 is advanced
+    return True
+
+
+def can_user_access_chapter(user, series, chapter_number):
+    """Check if a user can access a specific chapter."""
+    total_chapters = series.chapters.count()
+    
+    # First 100 chapters are always free
+    if chapter_number <= 100:
+        return True
+    
+    # If series has 100 or fewer chapters, all are free
+    if total_chapters <= 100:
+        return True
+    
+    # Chapter is beyond 100, so it's advanced
+    if not user or not user.is_authenticated:
+        return False
+    
+    max_advance = get_user_max_advance_chapters(user)
+    if max_advance == 0:
+        return False
+    
+    # Calculate accessible chapters based on series size
+    if total_chapters <= 150:
+        # Series 101-150: Advanced chapters = total - 100
+        # 116 chapters: 16 advanced, need +5 for ch105, +15 for ch115, +50 for ch116
+        accessible_up_to = 100 + max_advance
+    else:
+        # Series 151+: Last 50 are advanced, free range grows
+        # 200 chapters: 150 free, +5 for ch155, +15 for ch165, +50 for ch200
+        free_chapter_count = total_chapters - 50
+        accessible_up_to = free_chapter_count + max_advance
+    
+    return chapter_number <= accessible_up_to
 
 
 class ViewTrackingMixin:
@@ -95,7 +158,7 @@ class SeriesViewSet(ViewTrackingMixin, viewsets.ModelViewSet):
         """Get all chapters for this series"""
         series = self.get_object()
         chapters = series.chapters.all().order_by('chapter_number')
-        serializer = ChapterListSerializer(chapters, many=True)
+        serializer = ChapterListSerializer(chapters, many=True, context={'request': request})
         return Response(serializer.data)
 
     @action(detail=False, methods=['get'])
@@ -222,6 +285,12 @@ class ChapterViewSet(ViewTrackingMixin, viewsets.ModelViewSet):
         if self.action == 'list':
             return ChapterListSerializer
         return ChapterSerializer
+    
+    def get_serializer_context(self):
+        """Pass request context to serializer."""
+        context = super().get_serializer_context()
+        context['request'] = self.request
+        return context
 
     @action(detail=True, methods=['get'])
     def next(self, request, pk=None):
