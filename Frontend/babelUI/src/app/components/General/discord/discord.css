@@ -7,9 +7,23 @@
 
 .discord-content {
   background: white;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 3rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.discord-icon {
+  margin-bottom: 1.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .discord-content h1 {
@@ -21,13 +35,57 @@
 .discord-content p {
   font-size: 1.1rem;
   color: #666;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   line-height: 1.6;
 }
 
-.placeholder-text {
-  font-style: italic;
-  color: #999;
+.discord-button {
+  display: inline-block;
+  background-color: #5865F2;
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin: 1rem 0;
+  box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
+}
+
+.discord-button:hover {
+  background-color: #4752C4;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(88, 101, 242, 0.4);
+}
+
+.discord-button:active {
+  transform: translateY(0);
+}
+
+.discord-info {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.info-text {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.discord-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.discord-info ul li {
+  padding: 0.5rem 0;
+  color: #555;
+  font-size: 1rem;
 }
 
 @media (max-width: 768px) {
@@ -42,5 +100,10 @@
 
   .discord-content h1 {
     font-size: 1.5rem;
+  }
+
+  .discord-button {
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
   }
 }

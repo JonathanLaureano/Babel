@@ -1,4 +1,5 @@
 import { Genre } from './genre';
+import { ChapterListItem } from './chapter';
 
 export interface Series {
   series_id: string;
@@ -14,4 +15,5 @@ export interface Series {
   prompt_dictionary?: Record<string, string>;
   created_at: string;
   updated_at: string;
+  recent_chapters?: ChapterListItem[];
 }

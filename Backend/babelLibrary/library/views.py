@@ -6,7 +6,8 @@ from django.db.models import Avg, Count
 from .models import Genre, Series, SeriesGenre, Chapter, SeriesRating, SeriesView, ChapterView
 from .serializers import (
     GenreSerializer, SeriesSerializer, SeriesDetailSerializer,
-    SeriesGenreSerializer, ChapterSerializer, ChapterListSerializer, SeriesRatingSerializer
+    SeriesGenreSerializer, ChapterSerializer, ChapterListSerializer, SeriesRatingSerializer,
+    SeriesRecentUpdatesSerializer
 )
 from store.models import UserAdvanceAccess
 
@@ -159,6 +160,14 @@ class SeriesViewSet(ViewTrackingMixin, viewsets.ModelViewSet):
         series = self.get_object()
         chapters = series.chapters.all().order_by('chapter_number')
         serializer = ChapterListSerializer(chapters, many=True, context={'request': request})
+        return Response(serializer.data)
+
+    @action(detail=False, methods=['get'])
+    def recent_updates(self, request):
+        """Get recently updated series with their latest accessible chapters."""
+        # Get top 20 most recently updated series
+        recent_series = Series.objects.all().order_by('-updated_at')[:20]
+        serializer = SeriesRecentUpdatesSerializer(recent_series, many=True, context={'request': request})
         return Response(serializer.data)
 
     @action(detail=False, methods=['get'])

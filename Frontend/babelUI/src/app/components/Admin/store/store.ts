@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { StoreService, Product, UserAccess } from '../../../services/store.service';
 
@@ -17,7 +17,8 @@ export class Store implements OnInit {
   userAccess: UserAccess = { tiers: [] };
   loading = true;
   error: string | null = null;
-  purchaseLoading: { [key: string]: boolean } = {};
+  successMessage: string | null = null;
+  purchaseLoading: { [key: number]: boolean } = {};
   cancelLoading = false;
 
   tierInfo: { [key: string]: { chapters: number; description: string } } = {
@@ -29,10 +30,23 @@ export class Store implements OnInit {
   constructor(
     private authService: AuthService,
     private storeService: StoreService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
+    // Check for success message from PayPal redirect
+    this.route.queryParams.subscribe(params => {
+      if (params['success'] === 'true') {
+        this.successMessage = 'Subscription successful! Your access has been activated.';
+        // Clear URL params
+        this.router.navigate([], {
+          queryParams: {},
+          replaceUrl: true
+        });
+      }
+    });
+
     this.authService.currentUser$.subscribe(user => {
       this.isLoggedIn = !!user;
       if (this.isLoggedIn) {
@@ -92,20 +106,33 @@ export class Store implements OnInit {
     return this.userAccess.tiers.length > 0;
   }
 
+  goToCheckout(product: Product): void {
+    if (!product.paypal_plan_id) {
+      this.error = 'This product does not have PayPal configured.';
+      return;
+    }
+    
+    // Navigate to the checkout page
+    this.router.navigate(['/checkout', product.id]);
+  }
+
   simulatePurchase(tier: string): void {
-    this.purchaseLoading[tier] = true;
+    const product = this.products.find(p => p.tier === tier);
+    if (!product) return;
+
+    this.purchaseLoading[product.id] = true;
     this.error = null;
 
     this.storeService.simulatePurchase(tier).subscribe({
       next: (response) => {
         console.log('Purchase successful:', response);
         this.loadUserAccess();
-        this.purchaseLoading[tier] = false;
+        this.purchaseLoading[product.id] = false;
       },
       error: (err) => {
         console.error('Purchase error:', err);
         this.error = 'Failed to process purchase. Please try again.';
-        this.purchaseLoading[tier] = false;
+        this.purchaseLoading[product.id] = false;
       }
     });
   }

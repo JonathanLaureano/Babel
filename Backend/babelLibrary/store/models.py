@@ -34,6 +34,7 @@ class Product(models.Model):
     tier = models.CharField(max_length=2, choices=ChapterAdvanceTier.choices)
     price_cents = models.PositiveIntegerField()  # Store minor units to avoid float
     is_active = models.BooleanField(default=True)
+    paypal_plan_id = models.CharField(max_length=128, blank=True, help_text="PayPal subscription plan ID")
 
     def __str__(self):
         return f"{self.name} ({self.get_tier_display()})"
@@ -71,6 +72,7 @@ class UserAdvanceAccess(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     expires_at = models.DateTimeField(null=True, blank=True, help_text="When subscription expires (30 days after grant or cancellation)")
     cancelled_at = models.DateTimeField(null=True, blank=True, help_text="When user cancelled their subscription")
+    paypal_subscription_id = models.CharField(max_length=128, blank=True, null=True, help_text="PayPal subscription ID for tracking")
 
     class Meta:
         db_table = 'useradvanceaccess'

@@ -9,6 +9,7 @@ PyJWT==2.10.1
 python-decouple==3.8
 sqlparse==0.5.3
 typing_extensions==4.15.0
+paypal-server-sdk==1.0.0
 # Translation dependencies
 google-generativeai
 requests  # Used to communicate with FlareSolverr (external Docker service required - see FLARESOLVERR.md)

@@ -10,6 +10,7 @@ export interface Product {
   tier: string;
   price_cents: number;
   is_active: boolean;
+  paypal_plan_id: string;
 }
 
 export interface UserAccess {
@@ -37,6 +38,12 @@ export interface CancelResponse {
   cancelled_at: string;
 }
 
+export interface PayPalSubscriptionResponse {
+  subscription_id: string;
+  approval_url: string;
+  status: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -59,5 +66,20 @@ export class StoreService {
 
   cancelSubscription(): Observable<CancelResponse> {
     return this.http.post<CancelResponse>(`${this.apiUrl}/me/cancel`, {});
+  }
+
+  createPayPalSubscription(productId: number, returnUrl: string, cancelUrl: string): Observable<PayPalSubscriptionResponse> {
+    return this.http.post<PayPalSubscriptionResponse>(`${this.apiUrl}/paypal/create-subscription/`, {
+      product_id: productId,
+      return_url: returnUrl,
+      cancel_url: cancelUrl
+    });
+  }
+
+  activateSubscription(subscriptionId: string, productId: number): Observable<PurchaseResponse> {
+    return this.http.post<PurchaseResponse>(`${this.apiUrl}/paypal/activate-subscription/`, {
+      subscription_id: subscriptionId,
+      product_id: productId
+    });
   }
 }

@@ -66,7 +66,7 @@
   transform: translateY(-1px);
 }
 
-.loading, .error {
+.loading, .error, .success {
   text-align: center;
   padding: 3rem;
   font-size: 1.1rem;
@@ -74,6 +74,16 @@
 
 .error {
   color: #e53e3e;
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-radius: 8px;
+}
+
+.success {
+  color: #38a169;
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+  border-radius: 8px;
 }
 
 .store-content {
@@ -196,6 +206,27 @@
 .purchase-button:hover:not(:disabled) {
   opacity: 0.9;
   transform: translateY(-1px);
+}
+
+.purchase-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.paypal-button {
+  background: #0070ba;
+}
+
+.paypal-button:hover:not(:disabled) {
+  background: #005ea6;
+}
+
+.test-button {
+  background: #718096;
+}
+
+.test-button:hover:not(:disabled) {
+  background: #4a5568;
 }
 
 .purchase-button:disabled {

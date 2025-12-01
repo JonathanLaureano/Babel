@@ -28,6 +28,10 @@ export class LibraryService {
     return this.http.get<Series[]>(`${this.apiUrl}/series/`, { params });
   }
 
+  getRecentUpdates(): Observable<Series[]> {
+    return this.http.get<Series[]>(`${this.apiUrl}/series/recent_updates/`);
+  }
+
   getSeriesById(id: string): Observable<Series> {
     return this.http.get<Series>(`${this.apiUrl}/series/${id}/`);
   }

@@ -1,0 +1,61 @@
+<div class="checkout-container">
+  <div class="checkout-header">
+    <button class="back-button" (click)="goBack()">
+      ← Back to Store
+    </button>
+    <h1>Complete Your Purchase</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading checkout...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h2>Unable to Process Checkout</h2>
+    <p>{{ error }}</p>
+    <button class="back-button-large" (click)="goBack()">
+      Return to Store
+    </button>
+  </div>
+
+  <div *ngIf="product && !loading && !error" class="checkout-content">
+    <div class="product-summary">
+      <h2>Subscription Summary</h2>
+      <div class="product-details">
+        <div class="product-name">{{ product.name }}</div>
+        <div class="product-tier">{{ product.tier }} Chapters Advance Access</div>
+        <div class="product-description" *ngIf="product.description">
+          {{ product.description }}
+        </div>
+        <div class="product-price">
+          <span class="price-label">Monthly Subscription:</span>
+          <span class="price-amount">${{ formatPrice(product.price_cents) }}/month</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="payment-section">
+      <h2>Payment Method</h2>
+      <p class="payment-info">Click the PayPal button below to complete your subscription</p>
+      
+      <div id="paypal-button-container" class="paypal-container"></div>
+      
+      <div class="security-notice">
+        <span class="lock-icon">🔒</span>
+        <span>Secure payment processed by PayPal</span>
+      </div>
+    </div>
+
+    <div class="subscription-info">
+      <h3>What You'll Get</h3>
+      <ul>
+        <li>Access to {{ product.tier }} additional advanced chapters</li>
+        <li>Automatic access to new chapters as they're released</li>
+        <li>Cancel anytime, keep access until end of billing period</li>
+        <li>Instant activation upon payment confirmation</li>
+      </ul>
+    </div>
+  </div>
+</div>

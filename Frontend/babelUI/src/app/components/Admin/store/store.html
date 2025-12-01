@@ -21,6 +21,10 @@
       <p>{{ error }}</p>
     </div>
 
+    <div *ngIf="successMessage" class="success">
+      <p>{{ successMessage }}</p>
+    </div>
+
     <div *ngIf="!loading && !error" class="store-content">
       <div class="info-section">
         <h2>How It Works</h2>
@@ -53,11 +57,18 @@
             </div>
 
             <button 
-              *ngIf="!hasTier(product.tier)"
+              *ngIf="!hasTier(product.tier) && product.paypal_plan_id"
+              (click)="goToCheckout(product)"
+              class="purchase-button paypal-button">
+              Subscribe with PayPal
+            </button>
+            
+            <button 
+              *ngIf="!hasTier(product.tier) && !product.paypal_plan_id"
               (click)="simulatePurchase(product.tier)"
-              [disabled]="purchaseLoading[product.tier]"
-              class="purchase-button">
-              {{ purchaseLoading[product.tier] ? 'Processing...' : 'Purchase (Test)' }}
+              [disabled]="purchaseLoading[product.id]"
+              class="purchase-button test-button">
+              {{ purchaseLoading[product.id] ? 'Processing...' : 'Purchase (Test)' }}
             </button>
           </div>
         </div>

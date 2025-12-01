@@ -98,21 +98,41 @@ class SeriesSerializer(serializers.ModelSerializer):
         write_only=True,
         required=False
     )
-    chapters_count = serializers.SerializerMethodField()
-    average_rating = serializers.FloatField(source='avg_rating', read_only=True)
-    total_view_count = serializers.IntegerField(source='total_views', read_only=True)
 
     class Meta:
         model = Series
-        fields = [
-            'series_id', 'title', 'author', 'description', 'cover_image_url', 
-            'status', 'genres', 'genre_ids', 'chapters_count', 'average_rating',
-            'total_view_count', 'prompt_dictionary', 'created_at', 'updated_at'
-        ]
-        read_only_fields = ['series_id', 'average_rating', 'total_view_count', 'created_at', 'updated_at']
+        fields = ['series_id', 'title', 'description', 'cover_image_url', 'author', 'status', 
+                  'genres', 'genre_ids', 'created_at', 'updated_at']
+        read_only_fields = ['series_id', 'created_at', 'updated_at']
 
-    def get_chapters_count(self, obj):
-        return obj.chapters.count()
+
+class SeriesRecentUpdatesSerializer(serializers.ModelSerializer):
+    """Serializer for series with recent accessible chapters."""
+    genres = GenreSerializer(many=True, read_only=True)
+    recent_chapters = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Series
+        fields = ['series_id', 'title', 'cover_image_url', 'genres', 'recent_chapters', 'updated_at']
+
+    def get_recent_chapters(self, obj):
+        """Get the last 3 accessible chapters for the user."""
+        from .views import can_user_access_chapter
+        request = self.context.get('request')
+        user = request.user if request and request.user.is_authenticated else None
+        
+        # Fetch last 10 chapters to ensure we find 3 accessible ones
+        # (In case the last few are advanced and user has no access)
+        chapters = obj.chapters.all().order_by('-chapter_number')[:10]
+        
+        accessible_chapters = []
+        for chapter in chapters:
+            if can_user_access_chapter(user, obj, chapter.chapter_number):
+                accessible_chapters.append(chapter)
+                if len(accessible_chapters) >= 3:
+                    break
+        
+        return ChapterListSerializer(accessible_chapters, many=True, context=self.context).data
 
 
 class SeriesDetailSerializer(SeriesSerializer):

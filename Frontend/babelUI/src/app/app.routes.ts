@@ -19,6 +19,7 @@ import { CreateJob } from './components/Admin/create-job/create-job';
 import { JobDetail } from './components/Admin/job-detail/job-detail';
 import { JobPreview } from './components/Admin/job-preview/job-preview';
 import { Store } from './components/Admin/store/store';
+import { PayPalCheckout } from './components/Admin/paypal-checkout/paypal-checkout';
 
 export const routes: Routes = [
   { path: '', component: Homepage },
@@ -28,6 +29,7 @@ export const routes: Routes = [
   { path: 'genres', component: Genres },
   { path: 'discord', component: Discord },
   { path: 'store', component: Store },
+  { path: 'checkout/:id', component: PayPalCheckout, canActivate: [AuthGuard] },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'profile', component: Profile },

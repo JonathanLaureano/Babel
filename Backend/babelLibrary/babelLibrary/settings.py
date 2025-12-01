@@ -27,7 +27,7 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['veronica-trickless-paulita.ngrok-free.dev','localhost']
 
 # CORS settings
 CORS_ALLOWED_ORIGINS = [
@@ -237,3 +237,8 @@ if _scraper_domains_raw:
 else:
     # Empty string = disable whitelist (only recommended for development)
     SCRAPER_ALLOWED_DOMAINS = None
+
+# PayPal Configuration
+PAYPAL_CLIENT_ID = config('PAYPAL_CLIENT_ID', default='')
+PAYPAL_CLIENT_SECRET = config('PAYPAL_CLIENT_SECRET', default='')
+PAYPAL_MODE = config('PAYPAL_MODE', default='sandbox')  # 'sandbox' or 'production'
